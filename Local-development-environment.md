@@ -48,3 +48,26 @@ npm run dev
 ```
 
 Open your browser at: http://localhost:18002/ui
+
+## How to check code quality tests
+
+If you want your PR to be accepted, your code must pass code quality checks. They are run at every PR commit, but it is better to run it locally and push only clean code. To check code quality, run following commands.
+
+### Backend quality checks
+
+PHPUnit tests:
+```bash
+vendor/bin/phpunit
+```
+
+PHPStan checks:
+```bash
+vendor/bin/phpstan
+```
+
+### Frontend quality checks
+
+ESLint checks:
+```bash
+npm run analyze
+```
