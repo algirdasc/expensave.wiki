@@ -1,4 +1,4 @@
-Expensave UI is made as PWA. Meaning you can install browser page as an app.
+Expensave UI is made as [PWA](https://web.dev/explore/progressive-web-apps). Meaning you can install browser page as an app.
 
 ## Android users
 
