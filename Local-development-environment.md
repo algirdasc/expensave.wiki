@@ -15,6 +15,7 @@ Enter development container terminal and run following commands:
 
 ```
 cd backend/
+composer install
 php -S 0.0.0.0:18001 -t public config/router.php
 ```
 
