@@ -14,6 +14,7 @@ docker exec -ti expensave-dev-application-1 bash
 Enter development container terminal and run following commands:
 
 ```
+cd backend/
 php -S 0.0.0.0:18001 -t public config/router.php
 ```
 
