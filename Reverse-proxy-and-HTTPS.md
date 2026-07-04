@@ -10,7 +10,35 @@ By default, Expensave app runs on:
 
 ---
 
-## Option 1 — Nginx
+## Option 1 — Caddy (recommended)
+
+Caddy is the easiest production setup for most users.
+
+Why recommended:
+- Automatic HTTPS (Let's Encrypt)
+- Automatic TLS certificate renewals
+- Very small config
+- No manual `certbot` or renewal cron needed
+
+Caddyfile:
+
+```caddy
+your-domain.com {
+    reverse_proxy 127.0.0.1:18000
+}
+```
+
+Reload Caddy:
+
+```bash
+sudo systemctl reload caddy
+```
+
+After DNS points to your server, Caddy will request and renew certificates automatically.
+
+---
+
+## Option 2 — Nginx
 
 ### Basic site config
 
@@ -50,23 +78,28 @@ sudo certbot --nginx -d your-domain.com
 
 ---
 
-## Option 2 — Caddy
+## Option 3 — Traefik (Docker labels)
 
-Caddy auto-manages HTTPS by default.
+Good if your stack is fully Docker-based and you prefer label-driven routing.
 
-Caddyfile:
+Minimal dynamic labels on Expensave app service:
 
-```caddy
-your-domain.com {
-    reverse_proxy 127.0.0.1:18000
-}
+```yaml
+services:
+  application:
+    image: ghcr.io/algirdasc/expensave:latest
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.expensave.rule=Host(`your-domain.com`)"
+      - "traefik.http.routers.expensave.entrypoints=websecure"
+      - "traefik.http.routers.expensave.tls.certresolver=letsencrypt"
+      - "traefik.http.services.expensave.loadbalancer.server.port=80"
 ```
 
-Reload Caddy:
-
-```bash
-sudo systemctl reload caddy
-```
+Typical Traefik static config requirements:
+- entrypoints `web` (:80) and `websecure` (:443)
+- ACME resolver named `letsencrypt`
+- persistent ACME storage (for cert cache)
 
 ---
 
