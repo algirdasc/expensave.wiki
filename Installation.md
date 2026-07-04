@@ -26,7 +26,7 @@ docker compose version
 The fastest way to get up and running. The script checks requirements, asks a few questions, and sets everything up automatically.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/algirdasc/expensave/main/install.sh | sudo bash
+curl -fsSL https://expensave.app/install.sh | sudo bash
 ```
 
 The installer will:
@@ -77,20 +77,6 @@ Expensave will be available at `http://localhost:18000`.
 
 ---
 
-### Method 3 — Hostinger (shared hosting / VPS)
-
-If you're deploying on a Hostinger VPS:
-
-1. SSH into your server
-2. Install Docker if not already present:
-   ```bash
-   curl -fsSL https://get.docker.com | bash
-   sudo systemctl enable --now docker
-   ```
-3. Follow **Method 1** (automated installer) or **Method 2** (manual) above
-4. To expose the app on port 80/443, set up a reverse proxy (e.g. [Nginx Proxy Manager](https://nginxproxymanager.com/) or Caddy) pointing to `localhost:18000`
-
----
 
 ## Configuration
 
@@ -101,7 +87,7 @@ All settings are controlled via environment variables in your `.env` file (locat
 | `TZ` | `Europe/Vilnius` | Your timezone. Full list: [php.net/timezones](https://www.php.net/manual/en/timezones.php) |
 | `LOCALE` | `en` | Locale for date and number formatting. Full list: [Angular locales](https://unpkg.com/browse/@angular/common@17.3.3/locales/) |
 | `REGISTRATION_DISABLED` | `no` | Set to `yes` to prevent new users from signing up (recommended for private instances) |
-| `DB_PASSWORD` | *(auto-generated)* | MariaDB password for the `expensave` user. Change before first start |
+| `DB_PASSWORD` | *(auto-generated)* | MariaDB password used by the bundled database service. Keep default unless you know exactly why you need to change it. |
 | `DATABASE_URL` | *(internal)* | Override to use an **external** MySQL/MariaDB instance. Format: `mysql://user:pass@host:3306/dbname` |
 
 After editing `.env`, restart the stack:
@@ -143,7 +129,7 @@ This pulls the latest images and recreates the containers. Your database data (s
 The app waits for MariaDB to be healthy before starting. If you see DB errors:
 - Wait ~30 seconds and refresh — the database may still be initialising
 - Check DB logs: `docker compose logs database`
-- Make sure `DB_PASSWORD` in `.env` matches what's in `docker-compose.yml`
+- If you edited database-related variables manually, verify they are consistent before restarting.
 
 ### Permission denied when running install.sh
 
@@ -151,7 +137,7 @@ The installer must run as root:
 ```bash
 sudo bash install.sh
 # or
-curl -fsSL https://raw.githubusercontent.com/algirdasc/expensave/main/install.sh | sudo bash
+curl -fsSL https://expensave.app/install.sh | sudo bash
 ```
 
 ### Containers keep restarting
