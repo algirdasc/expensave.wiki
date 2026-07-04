@@ -33,8 +33,7 @@ The installer will:
 1. Verify Docker is installed and running
 2. Ask for an install directory (default: `/opt/expensave`)
 3. Auto-detect your timezone and locale
-4. Generate a secure database password
-5. Download `docker-compose.yml`, write a `.env` file, pull images, and start the app
+4. Download `docker-compose.yml`, write a `.env` file, pull images, and start the app
 
 When it finishes, you'll see the app URL (usually `http://<your-ip>:18000`).
 
@@ -55,7 +54,6 @@ curl -fsSL https://raw.githubusercontent.com/algirdasc/expensave/main/docker-com
 TZ=Europe/Vilnius
 LOCALE=en
 REGISTRATION_DISABLED=no
-DB_PASSWORD=change_me_to_something_secure
 ```
 
 **3. Patch the compose file** to use `.env` variables:
@@ -64,7 +62,6 @@ sed -i \
   -e "s|TZ: Europe/Vilnius|TZ: \${TZ}|g" \
   -e "s|LOCALE: en|LOCALE: \${LOCALE}|g" \
   -e "s|REGISTRATION_DISABLED: no|REGISTRATION_DISABLED: \${REGISTRATION_DISABLED}|g" \
-  -e "s|MARIADB_PASSWORD: expensave|MARIADB_PASSWORD: \${DB_PASSWORD}|g" \
   docker-compose.yml
 ```
 
@@ -77,7 +74,6 @@ Expensave will be available at `http://localhost:18000`.
 
 ---
 
-
 ## Configuration
 
 All settings are controlled via environment variables in your `.env` file (located in the install directory, e.g. `/opt/expensave/.env`).
@@ -87,7 +83,6 @@ All settings are controlled via environment variables in your `.env` file (locat
 | `TZ` | `Europe/Vilnius` | Your timezone. Full list: [php.net/timezones](https://www.php.net/manual/en/timezones.php) |
 | `LOCALE` | `en` | Locale for date and number formatting. Full list: [Angular locales](https://unpkg.com/browse/@angular/common@17.3.3/locales/) |
 | `REGISTRATION_DISABLED` | `no` | Set to `yes` to prevent new users from signing up (recommended for private instances) |
-| `DB_PASSWORD` | *(auto-generated)* | MariaDB password used by the bundled database service. Keep default unless you know exactly why you need to change it. |
 | `DATABASE_URL` | *(internal)* | Override to use an **external** MySQL/MariaDB instance. Format: `mysql://user:pass@host:3306/dbname` |
 
 After editing `.env`, restart the stack:
@@ -129,7 +124,7 @@ This pulls the latest images and recreates the containers. Your database data (s
 The app waits for MariaDB to be healthy before starting. If you see DB errors:
 - Wait ~30 seconds and refresh — the database may still be initialising
 - Check DB logs: `docker compose logs database`
-- If you edited database-related variables manually, verify they are consistent before restarting.
+- If you edited database-related variables manually, verify they are consistent before restarting
 
 ### Permission denied when running install.sh
 

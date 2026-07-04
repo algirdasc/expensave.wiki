@@ -1,11 +1,38 @@
-Expensave UI is made as [PWA](https://web.dev/explore/progressive-web-apps). Meaning you can install browser page as an app.
+# Using mobile version
 
-## Android users
+Expensave web app works in mobile browsers and can be added to your home screen like an app.
 
-- Using web browser navigate to your Expensave instance. 
-- Notification should popup, asking to Install Expensave. Or if you are using other browser than Chrome, you should find **Install app** option using browser menu.
-- Click **Install**
+## Open on mobile
 
-## iOS users
+1. Make sure your server is publicly reachable (or reachable from your local network/VPN).
+2. Open Expensave URL in your mobile browser, for example:
+   - `https://your-domain.com`
+   - or `http://<server-ip>:18000`
 
-- TODO
+---
+
+## iOS Safari: Add to Home Screen
+
+1. Open **Safari** and go to your Expensave URL.
+2. Tap **Share** button (square with arrow up).
+3. Scroll down and tap **Add to Home Screen**.
+4. (Optional) Edit app name.
+5. Tap **Add**.
+
+Now Expensave icon appears on iPhone/iPad home screen and opens as standalone web app.
+
+---
+
+## Android Chrome: Add to Home Screen
+
+1. Open **Chrome** and go to your Expensave URL.
+2. Tap menu (**⋮**).
+3. Tap **Add to Home screen** (or **Install app**, depends on Chrome version).
+4. Confirm.
+
+---
+
+## Notes
+
+- For best experience, use HTTPS (`https://your-domain.com`).
+- If app does not load, verify reverse proxy and firewall rules.
