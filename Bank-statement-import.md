@@ -12,7 +12,26 @@ All importable transactions can be reviewed manually, edited or deleted, before 
    <img alt="Mobile version calendar list" src="https://raw.githubusercontent.com/algirdasc/expensave/main/docs/images/statement-import/expensave-1.png" />
 </a>
 
-# Supported banks
+# Supported banks & formats
+
+## OFX / QFX
+
+OFX (Open Financial Exchange) and its Intuit variant QFX are the standard statement download formats used by most **US banks and card issuers** — Chase, Bank of America, Wells Fargo, Citi, Capital One, American Express, Discover, and many others — as well as some banks in Canada, Brazil, and elsewhere. Both bank account and credit card statements are supported, in both OFX 1.x (SGML) and OFX 2.x (XML) flavors.
+
+1. Log in to your internet bank
+2. Find the statement / transaction download option for your account
+3. Choose **Quicken (QFX)**, **Web Connect**, **Microsoft Money**, or **OFX** format (naming varies by bank)
+4. Select the preferred date range and download
+5. Import the downloaded `.ofx` / `.qfx` file into Expensave
+
+## Generic format (ISO:20022)
+
+This format should be supported by majority of European banks. When choosing statement export, just select XML format, if possible. Expensave supports **camt.053 message versions .001.02 through .001.08** (version .001.08 is the current default under SWIFT's MT940→CAMT.053 migration, used e.g. by ING, Nordea, mBank).
+
+Known banks which are tested & supported by Expensave:
+- [Luminor AS](https://www.luminor.lt/lt)
+
+Help us to extend this list by providing information whether your bank is or is not supported by submitting [issue](https://github.com/algirdasc/expensave/issues/new).
 
 ## Revolut
 
@@ -42,13 +61,3 @@ Navigate to `Settings` -> `Account & Data` and click `Download`
 <a href="https://raw.githubusercontent.com/algirdasc/expensave/main/docs/images/statement-import/dollarbird-1.png">
    <img alt="Mobile version calendar list" src="https://raw.githubusercontent.com/algirdasc/expensave/main/docs/images/statement-import/dollarbird-1.png" />
 </a>
-
-## Generic format (ISO:20022)
-
-This format should be supported by majority banks. When choosing statement export, just select XML format, if possible.
-
-Known banks which are tested & supported by Expensave:
-- [Luminor AS](https://www.luminor.lt/lt)
-
-Help us to extend this list by providing information whether your bank is or is not supported by submitting [issue](https://github.com/algirdasc/expensave/issues/new).
-
